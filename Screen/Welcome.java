@@ -21,6 +21,16 @@ public class Welcome {
         buttonPanel.add(dineIn);
         buttonPanel.add(takeAway);
 
+        dineIn.addActionListener(e -> {
+            new MenuPage("Dine In");
+            frame.dispose();
+        });
+
+        takeAway.addActionListener(e -> {
+            new MenuPage("Take Away");
+            frame.dispose();
+        });
+
         mainPanel.add(title, BorderLayout.NORTH);
         mainPanel.add(buttonPanel, BorderLayout.CENTER);
 
