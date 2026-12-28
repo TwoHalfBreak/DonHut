@@ -13,7 +13,11 @@ public class Order {
         drink = new ArrayList<>();
     }
 
-    public void addDonuts(Donut donut) {
+    public String getOrderType() {
+        return orderType;
+    }
+
+    public void addDonut(Donut donut) {
         donuts.add(donut);
     }
 

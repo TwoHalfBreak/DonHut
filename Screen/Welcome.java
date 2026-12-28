@@ -3,6 +3,8 @@ package DonHut.Screen;
 import java.awt.*;
 import javax.swing.*;
 
+import DonHut.ModelClass.Order;
+
 public class Welcome {
     public Welcome() {
         JFrame frame = new JFrame("Welcome");
@@ -22,12 +24,14 @@ public class Welcome {
         buttonPanel.add(takeAway);
 
         dineIn.addActionListener(e -> {
-            new MenuPage("Dine In");
+            Order order = new Order("Dine In");
+            new MenuPage(order);
             frame.dispose();
         });
 
         takeAway.addActionListener(e -> {
-            new MenuPage("Take Away");
+            Order order = new Order("Take Away");
+            new MenuPage(order);
             frame.dispose();
         });
 

@@ -1,32 +1,38 @@
 package DonHut.Screen;
 
+import DonHut.ModelClass.Order;
+import DonHut.ModelClass.Donut;
+import DonHut.ModelClass.Tea;
+
 import java.awt.*;
 import javax.swing.*;
 
 public class MenuPage {
-        private String orderType;
+        private Order order;
 
-        public MenuPage(String orderType) {
-                this.orderType = orderType;
+        public MenuPage(Order order) {
+                this.order = order;
 
-                JFrame frame = new JFrame("Menu -" + orderType);
+                JFrame frame = new JFrame("Menu -" + order.getOrderType());
                 frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
                 frame.setSize(700, 500);
                 frame.setLocationRelativeTo(null);
 
                 JPanel mainPanel = new JPanel(new BorderLayout());
 
-                JLabel title = new JLabel("Menu", SwingConstants.CENTER);
+                JLabel title = new JLabel("Menu -" + order.getOrderType(), SwingConstants.CENTER);
 
                 JTabbedPane tab = new JTabbedPane();
                 tab.addTab("Donuts", createCategory(
                                 new String[] { "Glazed", "Chocolate", "Vanilla Frosted", "Red Velvet", "Oreo",
                                                 "Lemon Filled" },
-                                new double[] { 1.50, 3.00, 3.00, 3.50, 3.50, 3.50 }));
+                                new double[] { 1.50, 3.00, 3.00, 3.50, 3.50, 3.50 },
+                                true));
                 tab.addTab("Drinks", createCategory(
                                 new String[] { "Espresso", "Chocolate", "Matcha latte", "Green tea", "Iced Lemon Tea",
                                                 "Iced Coffe" },
-                                new double[] { 7.50, 8.00, 9.00, 8.50, 7.50, 7.00 }));
+                                new double[] { 7.50, 8.00, 9.00, 8.50, 7.50, 7.00 },
+                                false));
 
                 mainPanel.add(title, BorderLayout.NORTH);
                 mainPanel.add(tab, BorderLayout.CENTER);
@@ -35,7 +41,7 @@ public class MenuPage {
                 frame.setVisible(true);
         }
 
-        private JScrollPane createCategory(String[] names, double[] prices) {
+        private JScrollPane createCategory(String[] names, double[] prices, boolean isDonut) {
                 JPanel grid = new JPanel(new GridLayout(0, 3, 10, 10));
                 grid.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
@@ -46,6 +52,14 @@ public class MenuPage {
                         JButton button = new JButton("<html>" + name + "<br>RM"
                                         + String.format("%.2f", price) + "</html>");
                         button.setPreferredSize(new Dimension(150, 80));
+                        button.addActionListener(e -> {
+                                if (isDonut) {
+                                        order.addDonut(new Donut(name, price));
+                                } else {
+                                        order.addDrink(new Tea(name, price));
+                                }
+                                System.out.println(order.getTotal());
+                        });
 
                         grid.add(button);
                 }
