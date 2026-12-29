@@ -17,11 +17,16 @@ public class Welcome {
         JLabel title = new JLabel("Choose one option", SwingConstants.CENTER);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 20));
+        JPanel buttonAct = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 20));
         JButton dineIn = new JButton("Dine in");
         JButton takeAway = new JButton("Take away");
+        JButton back = new JButton("Back");
+        JButton exit = new JButton("Exit");
 
         buttonPanel.add(dineIn);
         buttonPanel.add(takeAway);
+        buttonAct.add(back);
+        buttonAct.add(exit);
 
         dineIn.addActionListener(e -> {
             Order order = new Order("Dine In");
@@ -35,8 +40,16 @@ public class Welcome {
             frame.dispose();
         });
 
+        back.addActionListener(e -> {
+            new Role();
+            frame.dispose();
+        });
+
+        exit.addActionListener(e -> frame.dispose());
+
         mainPanel.add(title, BorderLayout.NORTH);
         mainPanel.add(buttonPanel, BorderLayout.CENTER);
+        mainPanel.add(buttonAct, BorderLayout.SOUTH);
 
         frame.add(mainPanel);
         frame.setVisible(true);
