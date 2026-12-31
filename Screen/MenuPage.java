@@ -2,13 +2,14 @@ package DonHut.Screen;
 
 import DonHut.ModelClass.Order;
 import DonHut.ModelClass.Donut;
-import DonHut.ModelClass.Tea;
+import DonHut.ModelClass.Drink;
 
 import java.awt.*;
 import javax.swing.*;
 
 public class MenuPage {
         private Order order;
+        private JLabel label = new JLabel("Total: RM0.00");
 
         public MenuPage(Order order) {
                 this.order = order;
@@ -22,6 +23,8 @@ public class MenuPage {
 
                 JLabel title = new JLabel("Menu -" + order.getOrderType(), SwingConstants.CENTER);
 
+                JPanel panel2 = new JPanel();
+
                 JTabbedPane tab = new JTabbedPane();
                 tab.addTab("Donuts", createCategory(
                                 new String[] { "Glazed", "Chocolate", "Vanilla Frosted", "Red Velvet", "Oreo",
@@ -30,12 +33,14 @@ public class MenuPage {
                                 true));
                 tab.addTab("Drinks", createCategory(
                                 new String[] { "Espresso", "Chocolate", "Matcha latte", "Green tea", "Iced Lemon Tea",
-                                                "Iced Coffe" },
+                                                "Iced Coffee" },
                                 new double[] { 7.50, 8.00, 9.00, 8.50, 7.50, 7.00 },
                                 false));
 
                 mainPanel.add(title, BorderLayout.NORTH);
                 mainPanel.add(tab, BorderLayout.CENTER);
+                mainPanel.add(panel2, BorderLayout.SOUTH);
+                panel2.add(label);
 
                 frame.add(mainPanel);
                 frame.setVisible(true);
@@ -56,9 +61,9 @@ public class MenuPage {
                                 if (isDonut) {
                                         order.addDonut(new Donut(name, price));
                                 } else {
-                                        order.addDrink(new Tea(name, price));
+                                        order.addDrink(new Drink(name, price));
                                 }
-                                System.out.println(order.getTotal());
+                                label.setText(String.format("Total: RM %.2f", order.getTotal()));
                         });
 
                         grid.add(button);

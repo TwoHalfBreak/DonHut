@@ -1,20 +1,21 @@
 package DonHut.ModelClass;
 
-public class Tea {
+public abstract class MenuItem {
     private String name;
     private double price;
 
-    public Tea(String name, double price) {
+    public MenuItem(String name, double price) {
         this.name = name;
         this.price = price;
     }
 
     public String getName() {
-        return name;
+        return this.name;
     }
 
     public double getPrice() {
-        return price;
+        return this.price;
     }
 
+    public abstract String category();
 }

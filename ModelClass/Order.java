@@ -5,12 +5,12 @@ import java.util.ArrayList;
 public class Order {
     private String orderType;
     private ArrayList<Donut> donuts;
-    private ArrayList<Tea> drink;
+    private ArrayList<Drink> drinks;
 
     public Order(String orderType) {
         this.orderType = orderType;
         donuts = new ArrayList<>();
-        drink = new ArrayList<>();
+        drinks = new ArrayList<>();
     }
 
     public String getOrderType() {
@@ -21,8 +21,8 @@ public class Order {
         donuts.add(donut);
     }
 
-    public void addDrink(Tea tea) {
-        drink.add(tea);
+    public void addDrink(Drink drink) {
+        drinks.add(drink);
     }
 
     public double getTotal() {
@@ -32,11 +32,19 @@ public class Order {
         for (Donut don : donuts) {
             donutTotal += don.getPrice();
         }
-        for (Tea dri : drink) {
+        for (Drink dri : drinks) {
             drinkTotal += dri.getPrice();
         }
 
         total = donutTotal + drinkTotal;
         return total;
+    }
+
+    public ArrayList<Donut> getDonutList() {
+        return donuts;
+    }
+
+    public ArrayList<Drink> getDrinkList() {
+        return drinks;
     }
 }

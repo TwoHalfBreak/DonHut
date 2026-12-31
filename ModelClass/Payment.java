@@ -1,5 +1,7 @@
 package DonHut.ModelClass;
 
-public class Payment {
+public interface Payment {
+    public boolean pay(double total);
 
+    public String getMethodName();
 }
