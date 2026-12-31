@@ -1,19 +1,13 @@
 package DonHut.ModelClass;
 
-public class Donut {
-    private String name;
-    private double price;
+public class Donut extends MenuItem {
 
     public Donut(String name, double price) {
-        this.name = name;
-        this.price = price;
+        super(name, price);
     }
 
-    public String getName() {
-        return name;
-    }
-
-    public double getPrice() {
-        return price;
+    @Override
+    public String category() {
+        return "Donut";
     }
 }
